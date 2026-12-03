@@ -12,11 +12,11 @@ const __dirname = path.dirname(__filename);
 const dataDirectory = path.join(__dirname, "data");
 const dataFile = path.join(dataDirectory, "wishes.json");
 
-// Allow frontend origin in development or configured CLIENT_ORIGIN
 app.use(
-cors({
-origin: process.env.CLIENT_ORIGIN || ["http://localhost:5173", "http://127.0.0.1:5173"]
-})
+  cors({
+    origin: "*",
+    methods: ["GET", "POST", "DELETE", "OPTIONS"]
+  })
 );
 app.use(express.json({ limit: "16kb" }));
 
